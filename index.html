@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unidad 1 - Bloque 1: Casos Prácticos y Situaciones Reales</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #004d40;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        h1 {
+            color: #004d40;
+            margin: 0;
+            font-size: 24px;
+        }
+        #cronometro {
+            background-color: #e0f2f1;
+            color: #004d40;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 16px;
+            border: 1px solid #00796b;
+        }
+        .question {
+            margin-bottom: 20px;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            border-radius: 6px;
+        }
+        .question p {
+            font-weight: bold;
+        }
+        .options label {
+            display: block;
+            margin: 8px 0;
+            cursor: pointer;
+        }
+        .justificacion {
+            display: none;
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #e0f2f1;
+            border-left: 4px solid #00796b;
+            font-size: 14px;
+            color: #004d40;
+        }
+        .btn-container {
+            text-align: center;
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        button {
+            background-color: #00796b;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background-color: #004d40;
+        }
+        button.btn-reset {
+            background-color: #c62828;
+        }
+        button.btn-reset:hover {
+            background-color: #8e0000;
+        }
+        #resultado {
+            background-color: #e0f2f1;
+            border: 2px solid #00796b;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+            text-align: center;
+            font-size: 18px;
+            color: #004d40;
+            display: none;
+        }
+        #resultado h3 {
+            margin-top: 0;
+            color: #004d40;
+        }
+        .stats-grid {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        .stat-item span {
+            display: block;
+            font-size: 22px;
+            margin-top: 5px;
+        }
+        .stat-aciertos { color: #2e7d32; }
+        .stat-fallos { color: #c62828; }
+        .stat-blanco { color: #f57f17; }
+        
+        .correct {
+            border: 1px solid #2e7d32;
+            background-color: #e8f5e9;
+        }
+        .incorrect {
+            border: 1px solid #c62828;
+            background-color: #ffebee;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-flex">
+        <h1>Unidad 1 - Bloque 1</h1>
+        <div id="cronometro">⏱️ 00:00</div>
+    </div>
+    
+    <form id="quizForm">
+        <!-- P1 -->
+        <div class="question" data-answer="b" id="q1">
+            <p>1. Durante una inspección técnica tras un pequeño resbalón de un empleado en la zona de cocina, el responsable de seguridad revisa los partes de accidentes de los últimos seis meses para determinar la causa recurrente e instalar suelo antideslizante. ¿A qué tipo de seguridad corresponde principalmente esta actuación?</p>
+            <div class="options">
+                <label><input type="radio" name="p1" value="a"> a) Seguridad activa</label>
+                <label><input type="radio" name="p1" value="b"> b) Seguridad pasiva</label>
+                <label><input type="radio" name="p1" value="c"> c) Seguridad preventiva de segundo grado</label>
+                <label><input type="radio" name="p1" value="d"> d) Seguridad coercitiva</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La seguridad pasiva se encarga de estudiar y analizar los accidentes ocurridos para determinar los motivos que los provocan y tomar medidas para evadir su repetición.</div>
+        </div>
+        <!-- P2 -->
+        <div class="question" data-answer="b" id="q2">
+            <p>2. Un director de Paradores encarga un estudio predictivo sobre los puntos ciegos del hotel y los riesgos potenciales en los pasillos de servicio antes de que ocurra cualquier incidente. ¿Cómo se clasifica esta técnica?</p>
+            <div class="options">
+                <label><input type="radio" name="p2" value="a"> a) Seguridad pasiva</label>
+                <label><input type="radio" name="p2" value="b"> b) Seguridad activa</label>
+                <label><input type="radio" name="p2" value="c"> c) Seguridad reactiva</label>
+                <label><input type="radio" name="p2" value="d"> d) Seguridad correctiva</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La seguridad activa se caracteriza por anticiparse a posibles accidentes evaluando zonas y mecanismos preventivos.</div>
+        </div>
+        <!-- P3 -->
+        <div class="question" data-answer="c" id="q3">
+            <p>3. Para proteger la rentabilidad del hotel ante posibles reclamaciones por daños a terceros durante la estancia, el hotel firma una póliza con una compañía aseguradora. ¿Qué forma de gestión del riesgo se está aplicando?</p>
+            <div class="options">
+                <label><input type="radio" name="p3" value="a"> a) Disminución</label>
+                <label><input type="radio" name="p3" value="b"> b) Eliminación</label>
+                <label><input type="radio" name="p3" value="c"> c) Delegación</label>
+                <label><input type="radio" name="p3" value="d"> d) Afrontamiento</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Delegar el riesgo se realiza mediante la contratación de seguros donde la aseguradora asume el impacto económico.</div>
+        </div>
+        <!-- P4 -->
+        <div class="question" data-answer="d" id="q4">
+            <p>4. Un Parador detecta que en la zona de almacenamiento hay bidones con fugas de productos tóxicos y decide sustituir inmediatamente el producto por uno no peligroso y retirar los bidones. ¿Qué medida de gestión del riesgo ha adoptado?</p>
+            <div class="options">
+                <label><input type="radio" name="p4" value="a"> a) Delegación</label>
+                <label><input type="radio" name="p4" value="b"> b) Afrontamiento</label>
+                <label><input type="radio" name="p4" value="c"> c) Disminución</label>
+                <label><input type="radio" name="p4" value="d"> d) Eliminación</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Eliminar el riesgo consiste en encontrar soluciones aislando o erradicando por completo el elemento de peligro.</div>
+        </div>
+        <!-- P5 -->
+        <div class="question" data-answer="a" id="q5">
+            <p>5. Ante la previsión de una riada menor en las inmediaciones del Parador, la dirección decide colocar sacos de arena en las puertas de acceso para reducir los daños del agua. ¿Cómo se califica esta forma de gestionar el riesgo?</p>
+            <div class="options">
+                <label><input type="radio" name="p5" value="a"> a) Disminución</label>
+                <label><input type="radio" name="p5" value="b"> b) Delegación</label>
+                <label><input type="radio" name="p5" value="c"> c) Eliminación</label>
+                <label><input type="radio" name="p5" value="d"> d) Inacción</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La disminución consiste en la adopción de medidas de protección para amortiguar el impacto del riesgo.</div>
+        </div>
+        <!-- P6 -->
+        <div class="question" data-answer="b" id="q6">
+            <p>6. Ocurre un incendio grave en la cocina del Parador y se declara una situación de emergencia nacional dentro del establecimiento. ¿Quién debe asumir la responsabilidad de liderar el gabinete de crisis?</p>
+            <div class="options">
+                <label><input type="radio" name="p6" value="a"> a) El jefe de recepcionistas del turno de noche</label>
+                <label><input type="radio" name="p6" value="b"> b) Un miembro de la dirección del hotel</label>
+                <label><input type="radio" name="p6" value="c"> c) El bombero con mayor rango que acuda al aviso</label>
+                <label><input type="radio" name="p6" value="d"> d) El técnico de mantenimiento de guardia</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El texto estipula que si se constituye un gabinete de crisis ante situaciones de emergencia, su responsable debe ser un miembro de la dirección.</div>
+        </div>
+        <!-- P7 -->
+        <div class="question" data-answer="b" id="q7">
+            <p>7. En un Parador de 4 estrellas, un cliente denuncia que le han robado 500 euros que dejó encima de la mesa de noche de su habitación. ¿Qué cubre el seguro obligatorio del Parador y la responsabilidad del establecimiento en este caso?</p>
+            <div class="options">
+                <label><input type="radio" name="p7" value="a"> a) El hotel responde obligatoriamente por el 100% de cualquier bien dentro de la habitación</label>
+                <label><input type="radio" name="p7" value="b"> b) El hotel solo se hace cargo de las pertenencias depositadas en la caja fuerte de recepción</label>
+                <label><input type="radio" name="p7" value="c"> c) La aseguradora indemnizará inmediatamente sin comprobar negligencia</label>
+                <label><input type="radio" name="p7" value="d"> d) El hotel no responderá salvo que el dinero estuviera bajo depósito formal en la caja fuerte de recepción</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El hotel únicamente asume responsabilidad plena por los bienes o dinero en efectivo depositados en la caja fuerte central de recepción.</div>
+        </div>
+        <!-- P8 -->
+        <div class="question" data-answer="c" id="q8">
+            <p>8. Un Parador renueva su seguro de responsabilidad civil. La entidad que asume los riesgos a cambio del cobro de una prima pactada se denomina según la terminología del contrato:</p>
+            <div class="options">
+                <label><input type="radio" name="p8" value="a"> a) Asegurado</label>
+                <label><input type="radio" name="p8" value="b"> b) Póliza</label>
+                <label><input type="radio" name="p8" value="c"> c) Asegurador</label>
+                <label><input type="radio" name="p8" value="d"> d) Tomador tácito</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El asegurador es la compañía de seguros que asume el riesgo ajeno tras el cobro de la prima.</div>
+        </div>
+        <!-- P9 -->
+        <div class="question" data-answer="b" id="q9">
+            <p>9. Un empleado de recepción recibe una señal de alarma de incendios en el panel principal. ¿Cómo debe ser la operatividad del sistema de la central de alarmas a la que está conectado el Parador según la normativa?</p>
+            <div class="options">
+                <label><input type="radio" name="p9" value="a"> a) Operativa de 08:00 a 00:00 horas en días laborables</label>
+                <label><input type="radio" name="p9" value="b"> b) Operativa las 24 horas del día durante los 365 días del año</label>
+                <label><input type="radio" name="p9" value="c"> c) Operativa únicamente en temporada alta de alojamientos</label>
+                <label><input type="radio" name="p9" value="d"> d) Operativa solo cuando el personal de seguridad esté presente</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La central de alarmas debe mantenerse operativa las 24 horas del día durante todos los días del año (365 días).</div>
+        </div>
+        <!-- P10 -->
+        <div class="question" data-answer="b" id="q10">
+            <p>10. Un cliente pierde su tarjeta/llave electrónica de la habitación 204 mientras paseaba por el Parador. ¿Qué protocolo inmediato debe ejecutar el recepcionista desde el terminal informático?</p>
+            <div class="options">
+                <label><input type="radio" name="p10" value="a"> a) Darle una copia idéntica sin alterar el sistema</label>
+                <label><input type="radio" name="p10" value="b"> b) Configurar una nueva llave que descodifique automáticamente la anterior</label>
+                <label><input type="radio" name="p10" value="c"> c) Obligar al cliente a cambiar de habitación para evitar intrusos</label>
+                <label><input type="radio" name="p10" value="d"> d) Esperar a que el personal de pisos encuentre la tarjeta perdida</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Ante la pérdida de una llave electrónica, la recepción debe configurar una nueva tarjeta, lo cual invalida y descodifica la anterior al ser leída.</div>
+        </div>
+        <!-- P11 -->
+        <div class="question" data-answer="b" id="q11">
+            <p>11. La recepción de un Parador necesita con urgencia entregar un mensaje burocrático de importancia a un huésped que no responde al teléfono. ¿Qué medida técnica puede aplicar en la cerradura electrónica según el manual?</p>
+            <div class="options">
+                <label><input type="radio" name="p11" value="a"> a) Bloquear físicamente la puerta con un candado de seguridad</label>
+                <label><input type="radio" name="p11" value="b"> b) Descodificar la llave del cliente para obligarle a pasar por recepción a solicitar una nueva</label>
+                <label><input type="radio" name="p11" value="c"> c) Borrar la reserva en el sistema informático</label>
+                <label><input type="radio" name="p11" value="d"> d) Enviar al personal de vigilantes a custodiar la puerta de la habitación</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Al descodificar la llave desde el sistema de recepción, la puerta deniega el acceso, obligando al cliente a acudir al mostrador.</div>
+        </div>
+        <!-- P12 -->
+        <div class="question" data-answer="b" id="q12">
+            <p>12. Se ha traspapelado una tarjeta configurada como "llave maestra" en un Parador. ¿Quiénes son las únicas personas del personal autorizadas para poseer este tipo de llaves y qué se debe hacer tras la pérdida?</p>
+            <div class="options">
+                <label><input type="radio" name="p12" value="a"> a) Exclusivamente el personal de recepción; debe esperarse 24 horas antes de actuar</label>
+                <label><input type="radio" name="p12" value="b"> b) Únicamente la gobernanta y la dirección; debe desconfigurarse inmediatamente</label>
+                <label><input type="radio" name="p12" value="c"> c) Todo el personal de pisos y mantenimiento; se reemplaza al final de la semana</label>
+                <label><input type="radio" name="p12" value="d"> d) El jefe de seguridad y el recepcionista nocturno; se emite una nota interna</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Las llaves maestras están reservadas a la gobernanta y la dirección, y ante su pérdida deben desconfigurarse de manera inmediata.</div>
+        </div>
+        <!-- P13 -->
+        <div class="question" data-answer="c" id="q13">
+            <p>13. Durante una auditoría de seguridad, un inspector detecta que la dirección del hotel ha colocado cámaras de videovigilancia enfocando directamente a las mesas de trabajo dentro de los despachos de administración. ¿Es correcta esta instalación?</p>
+            <div class="options">
+                <label><input type="radio" name="p13" value="a"> a) Sí, si se avisa previamente a los trabajadores por escrito</label>
+                <label><input type="radio" name="p13" value="b"> b) Sí, porque la empresa puede vigilar el rendimiento laboral con cámaras</label>
+                <label><input type="radio" name="p13" value="c"> c) No, las cámaras no pueden instalarse en zonas internas para controlar al personal, sino como medida de seguridad para el cliente</label>
+                <label><input type="radio" name="p13" value="d"> d) No, solo se permite si el sindicato lo aprueba por unanimidad</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La ley y el texto aclaran que las cámaras no pueden enfocarse hacia despachos o zonas internas para controlar a los empleados, sino como medida protectora para el cliente.</div>
+        </div>
+        <!-- P14 -->
+        <div class="question" data-answer="b" id="q14">
+            <p>14. Un huésped de un Parador de 4 estrellas guarda su ordenador portátil en la caja fuerte con código numérico ubicada dentro del armario de su habitación. Si se produce un robo dentro de dicha caja fuerte, ¿cuál es la responsabilidad legal del hotel?</p>
+            <div class="options">
+                <label><input type="radio" name="p14" value="a"> a) El hotel es totalmente responsable de la indemnización máxima</label>
+                <label><input type="radio" name="p14" value="b"> b) Las cajas fuertes de habitación reducen la responsabilidad del hotel por robo, no respondiendo ante dicho robo</label>
+                <label><input type="radio" name="p14" value="c"> c) El hotel responderá del 50% del valor del portátil depositado</label>
+                <label><input type="radio" name="p14" value="d"> d) La aseguradora del hotel devolverá el doble del valor declaredo</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Las cajas fuertes de las habitaciones reducen la responsabilidad legal del hotel por robo, no respondiendo la empresa ante sustracciones en estas.</div>
+        </div>
+        <!-- P15 -->
+        <div class="question" data-answer="b" id="q15">
+            <p>15. Se produce un corte en el suministro eléctrico general del Parador a las 23:00 horas. ¿Cómo debe responder el sistema de alumbrado de emergencia y qué autonomía mínima debe proporcionar el generador eléctrico?</p>
+            <div class="options">
+                <label><input type="radio" name="p15" value="a"> a) Se activará manualmente y debe durar al menos 30 minutos</label>
+                <label><input type="radio" name="p15" value="b"> b) Dará energía al alumbrado de emergencia con una autonomía de al menos 1 hora</label>
+                <label><input type="radio" name="p15" value="c"> c) Funcionará con baterías solares con autonomía de 12 horas</label>
+                <label><input type="radio" name="p15" value="d"> d) Iluminará solo la recepción y las cocinas durante 15 minutos</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El generador de emergencia debe alimentar el sistema de alumbrado garantizando al menos 1 hora de autonomía.</div>
+        </div>
+        <!-- P16 -->
+        <div class="question" data-answer="c" id="q16">
+            <p>16. Según la Orden de 25 de septiembre de 1979 sobre prevención de incendios en establecimientos turísticos, ¿qué información debe figurar obligatoriamente en la puerta de la habitación del cliente o en sus proximidades?</p>
+            <div class="options">
+                <label><input type="radio" name="p16" value="a"> a) La lista de precios del servicio de habitaciones y restaurante</label>
+                <label><input type="radio" name="p16" value="b"> b) El manual completo de primeros auxilios y teléfonos de urgencia</label>
+                <label><input type="radio" name="p16" value="c"> c) Plano de la planta con itinerarios de evacuación, extintores y salidas, e instrucciones en varios idiomas</label>
+                <label><input type="radio" name="p16" value="d"> d) El contrato firmado por la aseguradora y el número de póliza</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La Orden de 25 de septiembre de 1979 exige el plano de planta con vías e instructivos en varios idiomas fijado tras la puerta o en sus proximidades.</div>
+        </div>
+        <!-- P17 -->
+        <div class="question" data-answer="b" id="q17">
+            <p>17. Un cocinero de Paradores sufre un brote de fuego en una freidora debido al aceite hirviendo. Un ayudante corre a coger un extintor de agua y otro un extintor de CO2. ¿Es correcta la actuación de los ayudantes?</p>
+            <div class="options">
+                <label><input type="radio" name="p17" value="a"> a) Sí, el agua es el mejor agente extintor para aceite caliente</label>
+                <label><input type="radio" name="p17" value="b"> b) No, el fuego por aceite ardiendo no se puede apagar con agua ni con extintores de CO2, sino con extintores de espuma</label>
+                <label><input type="radio" name="p17" value="c"> c) Sí, el CO2 es el único extintor permitido en cocinas industriales</label>
+                <label><input type="radio" name="p17" value="d"> d) No, se debe usar aire a presión para enfriar el aceite de inmediato</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El aceite hirviendo ardiendo jamás debe atacarse con agua (reacción violenta) ni CO2; requiere extintores de espuma.</div>
+        </div>
+        <!-- P18 -->
+        <div class="question" data-answer="b" id="q18">
+            <p>18. Durante una revisión de las salas técnicas del Parador, se comprueba que la puerta del cuarto de calderas está entreabierta con un tope de madera. ¿Qué requisito legal vulnera esta situación en cuanto a la resistencia al fuego?</p>
+            <div class="options">
+                <label><input type="radio" name="p18" value="a"> a) Las calderas deben tener puertas ignífugas con resistencia de al menos 8 horas</label>
+                <label><input type="radio" name="p18" value="b"> b) Las puertas de las calderas deben ser cortafuegos con una resistencia de hasta dos horas y mantenerse en perfecto estado y cerradas</label>
+                <label><input type="radio" name="p18" value="c"> c) Las calderas no requieren puertas cortafuegos si disponen de ventilación exterior</label>
+                <label><input type="radio" name="p18" value="d"> d) Las calderas deben estar construidas en madera tratada para absorber el calor</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Las puertas del cuarto de caldera son puertas cortafuegos con resistencia de hasta 2 horas y deben mantenerse cerradas.</div>
+        </div>
+        <!-- P19 -->
+        <div class="question" data-answer="b" id="q19">
+            <p>19. En el comedor principal del Parador se suelen encender velas decorativas que generan algo de humo tenue. ¿Qué tipo de detector de incendios es el más recomendable instalar en esta zona para evitar falsas alarmas?</p>
+            <div class="options">
+                <label><input type="radio" name="p19" value="a"> a) Detector óptico de humo</label>
+                <label><input type="radio" name="p19" value="b"> b) Termovelocímetro o detector térmico</label>
+                <label><input type="radio" name="p19" value="c"> c) Detector fotoeléctrico de alta sensibilidad</label>
+                <label><input type="radio" name="p19" value="d"> d) Detector de ionización por infrarrojos</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Los termovelocímetros (detectores térmicos) se recomiendan en zonas con humos no procedentes de incendios para impedir falsas alarmas.</div>
+        </div>
+        <!-- P20 -->
+        <div class="question" data-answer="b" id="q20">
+            <p>20. En un pasillo de paso hacia el salón de banquetes, un técnico instala un detector que reacciona con gran rapidez ante la presencia visible de partículas de combustión y humo. ¿Qué tipo de detector ha colocado?</p>
+            <div class="options">
+                <label><input type="radio" name="p20" value="a"> a) Detector térmico de temperatura fija</label>
+                <label><input type="radio" name="p20" value="b"> b) Detector óptico de humo o fotoeléctrico</label>
+                <label><input type="radio" name="p20" value="c"> c) Detector de gas combustible</label>
+                <label><input type="radio" name="p20" value="d"> d) Termovelocímetro diferencial</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Los detectores ópticos de humo (fotoeléctricos) reaccionan de inmediato ante la presencia de partículas visibles de humo.</div>
+        </div>
+        <!-- P21 -->
+        <div class="question" data-answer="b" id="q21">
+            <p>21. Se detecta una fuga imprevista de gas propano en la cocina central del Parador. Si el establecimiento cuenta con un detector de gas homologado, ¿cómo actúa automáticamente el sistema de seguridad?</p>
+            <div class="options">
+                <label><input type="radio" name="p21" value="a"> a) Activa los rociadores de agua sobre los fogones</label>
+                <label><input type="radio" name="p21" value="b"> b) Cierra la llave de paso de gas automáticamente</label>
+                <label><input type="radio" name="p21" value="c"> c) Enciende los extractores a máxima potencia sin cortar el gas</label>
+                <label><input type="radio" name="p21" value="d"> d) Bloquea las puertas de salida de la cocina</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Los detectores de gas están integrados con la electroválvula de corte para interrumpir automáticamente el suministro ante fugas.</div>
+        </div>
+        <!-- P22 -->
+        <div class="question" data-answer="c" id="q22">
+            <p>22. Un cliente en silla de ruedas pregunta a la recepción cómo evacuar la planta 3 del Parador en caso de activación de la alarma de incendios. ¿Qué indicación categórica exige el protocolo del plan de emergencia?</p>
+            <div class="options">
+                <label><input type="radio" name="p22" value="a"> a) Que utilice el ascensor principal reservado para emergencias</label>
+                <label><input type="radio" name="p22" value="b"> b) Que utilice el montacargas de servicio del personal</label>
+                <label><input type="radio" name="p22" value="c"> c) Que no se utilicen bajo ningún concepto los ascensores ni escaleras mecánicas como medios de evacuación</label>
+                <label><input type="radio" name="p22" value="d"> d) Que espere dentro del ascensor hasta que lleguen los bomberos</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Bajo ningún concepto se permite el uso de ascensores o escaleras mecánicas durante una evacuación por emergencia de incendio.</div>
+        </div>
+        <!-- P23 -->
+        <div class="question" data-answer="b" id="q23">
+            <p>23. Al declarar un simulacro de evacuación, el personal dirige a los clientes hacia el exterior del edificio. ¿Hacia dónde deben encaminarse exactamente todos los ocupantes según los planos de seguridad?</p>
+            <div class="options">
+                <label><input type="radio" name="p23" value="a"> a) Al aparcamiento subterráneo del hotel</label>
+                <label><input type="radio" name="p23" value="b"> b) Al punto de encuentro situado fuera de las instalaciones</label>
+                <label><input type="radio" name="p23" value="c"> c) A la cocina central para recibir instrucciones</label>
+                <label><input type="radio" name="p23" value="d"> d) A la terraza superior del edificio para ser rescatados</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El flujo de evacuación debe terminar en el "punto de encuentro" predeterminado fuera de las instalaciones del establecimiento.</div>
+        </div>
+        <!-- P24 -->
+        <div class="question" data-answer="c" id="q24">
+            <p>24. Durante una evacuación real por incendio, un pasillo se llena rápidamente de humo denso. ¿Cómo deben desplazarse los empleados y clientes para minimizar la inhalación de gases nocivos?</p>
+            <div class="options">
+                <label><input type="radio" name="p24" value="a"> a) Corriendo erguidos cubriéndose los ojos con las manos</label>
+                <label><input type="radio" name="p24" value="b"> b) Caminando de pie rápidamente respirando por la nariz</label>
+                <label><input type="radio" name="p24" value="c"> c) Salir agachado y con la boca tapada con un paño húmedo</label>
+                <label><input type="radio" name="p24" value="d"> d) Tumbarse en el suelo y esperar a que el humo se disipe</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> En presencia de humo, el protocolo indica desplazarse agachado (el aire limpio queda abajo) y cubrir la boca con un paño húmedo.</div>
+        </div>
+        <!-- P25 -->
+        <div class="question" data-answer="b" id="q25">
+            <p>25. El Parador debe revisar sus extintores portátiles de polvo y agua. Según la legislación española citada en el tema, ¿con qué frecuencia deben pasar la inspección los equipos de extinción manual?</p>
+            <div class="options">
+                <label><input type="radio" name="p25" value="a"> a) Cada 6 meses por la policía local</label>
+                <label><input type="radio" name="p25" value="b"> b) Todos los años deben pasar una inspección de equipos de extinción manual</label>
+                <label><input type="radio" name="p25" value="c"> c) Cada 5 años por la propia dirección del Parador</label>
+                <label><input type="radio" name="p25" value="d"> d) Únicamente cuando se haya caducado el agente extintor</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La legislación impone una inspección técnica periódica de los equipos de extinción manual una vez al año.</div>
+        </div>
+        <!-- P26 -->
+        <div class="question" data-answer="b" id="q26">
+            <p>26. Se declara un incendio en un cuadro de distribución eléctrica del Parador. El técnico de mantenimiento echa mano a un extintor rojo con manguera y difusor ancho cuyo contenido sale a temperaturas bajísimas (hasta -79 °C). ¿De qué tipo de extintor se trata?</p>
+            <div class="options">
+                <label><input type="radio" name="p26" value="a"> a) Extintor a base de agua pulverizada</label>
+                <label><input type="radio" name="p26" value="b"> b) Extintor a base de dióxido de carbono (CO2)</label>
+                <label><input type="radio" name="p26" value="c"> c) Extintor de espuma AFFF</label>
+                <label><input type="radio" name="p26" value="d"> d) Extintor de compuestos gas halón</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Los extintores de CO2 (dióxido de carbono) se descargan a presión bajando su temperatura a -79 °C; son ideales para incendios eléctricos.</div>
+        </div>
+        <!-- P27 -->
+        <div class="question" data-answer="b" id="q27">
+            <p>27. Un empleado del servicio técnico acude a comprar extintores y la empresa proveedora le ofrece extintores a base de compuestos de gas halón a muy bajo precio. ¿Por qué debe rechazar esta oferta de inmediato?</p>
+            <div class="options">
+                <label><input type="radio" name="p27" value="a"> a) Porque el gas halón es altamente inflamable</label>
+                <label><input type="radio" name="p27" value="b"> b) Porque los extintores de gas halón están prohibidos por atacar la capa de ozono</label>
+                <label><input type="radio" name="p27" value="c"> c) Porque solo sirven para fuegos de madera y cartón</label>
+                <label><input type="radio" name="p27" value="d"> d) Porque conducen la electricidad y dañan los equipos</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Los extintores de gas halón están estrictamente prohibidos internacionalmente por deteriorar la capa de ozono.</div>
+        </div>
+        <!-- P28 -->
+        <div class="question" data-answer="a" id="q28">
+            <p>28. Un Parador quiere instalar extintores que no dejen ningún tipo de residuo tras su disparo para proteger sus equipos informáticos y obras de arte en caso de incendio. ¿Qué tipo de extintores portátiles deben seleccionar?</p>
+            <div class="options">
+                <label><input type="radio" name="p28" value="a"> a) Extintores a base de compuestos reemplazantes de los halógenos (agentes limpios)</label>
+                <label><input type="radio" name="p28" value="b"> b) Extintores de agua a chorro</label>
+                <label><input type="radio" name="p28" value="c"> c) Extintores de polvo químico seco convencional</label>
+                <label><input type="radio" name="p28" value="d"> d) Extintores a base de espuma fluoroproteica AFFF</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Los agentes reemplazantes de los halógenos son "agentes limpios" que se evaporan sin dejar ningún tipo de residuo en equipos delicados.</div>
+        </div>
+        <!-- P29 -->
+        <div class="question" data-answer="b" id="q29">
+            <p>29. En una pequeña papelera de la recepción de Paradores comienza a arder un montón de folletos. Una recepcionista coge un elemento textil ignífugo para ahogar las llamas sofocando el oxígeno sin causar suciedad. ¿Qué medio ha empleado?</p>
+            <div class="options">
+                <label><input type="radio" name="p29" value="a"> a) Manguera de BIE de 25 mm</label>
+                <label><input type="radio" name="p29" value="b"> b) Manta apaga fuegos</label>
+                <label><input type="radio" name="p29" value="c"> c) Columna seca de emergencia</label>
+                <label><input type="radio" name="p29" value="d"> d) Extintor de polvo alcalino</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Las mantas apaga fuegos aíslan el oxígeno sofocando el fuego incipiente sin generar restos químicos.</div>
+        </div>
+        <!-- P30 -->
+        <div class="question" data-answer="a" id="q30">
+            <p>30. En la instalación de las BIE (Boca de Incendios Equipad</p>
+            <div class="options">
+                <label><input type="radio" name="p30" value="a"> a) en los pasillos de las habitaciones del Parador, ¿a qué distancia máxima de la BIE procedente y a qué altura del suelo deben situarse?
+a) A menos de 50 metros de la siguiente BIE y a 1,5 metros del suelo</label>
+                <label><input type="radio" name="p30" value="b"> b) A 100 metros entre BIEs y a 2 metros del suelo</label>
+                <label><input type="radio" name="p30" value="c"> c) A 10 metros entre BIEs y a nivel del suelo</label>
+                <label><input type="radio" name="p30" value="d"> d) A 25 metros entre BIEs y a 0,5 metros del suelo</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Las BIE deben colocarse a una distancia máxima de 50 metros entre sí y a 1,5 metros de altura desde la solera.</div>
+        </div>
+        <!-- P31 -->
+        <div class="question" data-answer="b" id="q31">
+            <p>31. Los bomberos acuden a un conato de incendio en la planta 4 de un Parador histórico. Al llegar a la fachada, buscan una canalización vacía que discurre por la caja de escalera para conectar sus equipos y suministrar presión de agua. ¿Cómo se llama esta instalación?</p>
+            <div class="options">
+                <label><input type="radio" name="p31" value="a"> a) Boca de Incendio Equipada (BIE)</label>
+                <label><input type="radio" name="p31" value="b"> b) Columna seca</label>
+                <label><input type="radio" name="p31" value="c"> c) Sistema de rociadores sprinkler</label>
+                <label><input type="radio" name="p31" value="d"> d) Canalización estanca de fontanería</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La columna seca es una tubería vacía de uso exclusivo para bomberos que discurre verticalmente por el edificio.</div>
+        </div>
+        <!-- P32 -->
+        <div class="question" data-answer="b" id="q32">
+            <p>32. A diferencia de la columna seca, ¿qué característica define a la "columna húmeda" instalada en grandes recintos de alojamiento?</p>
+            <div class="options">
+                <label><input type="radio" name="p32" value="a"> a) Que solo contiene gas inerte a presión</label>
+                <label><input type="radio" name="p32" value="b"> b) Que suministra gran cantidad de agua en poco tiempo y dispone de agua permanentemente con válvulas individuales</label>
+                <label><input type="radio" name="p32" value="c"> c) Que está destinada al uso exclusivo del personal de limpieza</label>
+                <label><input type="radio" name="p32" value="d"> d) Que se activa únicamente con la luz solar</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La columna húmeda está permanentemente presurizada con agua y ofrece gran caudal mediante tomas individuales.</div>
+        </div>
+        <!-- P33 -->
+        <div class="question" data-answer="a" id="q33">
+            <p>33. En la zona del comedor del Parador se ha instalado un sistema automático de extinguidores montados en el techo con cabezales termosensibles que disparan agua al detectar calor. ¿Cómo se denomina este equipo fijo?</p>
+            <div class="options">
+                <label><input type="radio" name="p33" value="a"> a) Rociadores automáticos de agua (Sprinklers)</label>
+                <label><input type="radio" name="p33" value="b"> b) Columnas secas automatizadas</label>
+                <label><input type="radio" name="p33" value="c"> c) BIEs de disparo rápido</label>
+                <label><input type="radio" name="p33" value="d"> d) Detectores ópticos de cortina</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Los rociadores automáticos (sprinklers) se activan por termosensibilidad vertiendo agua directamente sobre el foco.</div>
+        </div>
+        <!-- P34 -->
+        <div class="question" data-answer="b" id="q34">
+            <p>34. Al elaborar el Plan de Emergencia del Parador, ¿qué documento normativo puede utilizar la dirección como guía de referencia de no obligado cumplimiento?</p>
+            <div class="options">
+                <label><input type="radio" name="p34" value="a"> a) El Código Civil español de 1889</label>
+                <label><input type="radio" name="p34" value="b"> b) El Manual de Autoprotección para el Desarrollo del Plan de Emergencia contra Incendios (Orden 29-11-1984)</label>
+                <label><input type="radio" name="p34" value="c"> c) La Directiva Marco de la Ley de Arrendamientos Urbanos</label>
+                <label><input type="radio" name="p34" value="d"> d) El Reglamento de Régimen Interior de Paradores de 1970</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La Orden de 29-11-1984 aprueba el Manual de Autoprotección, utilizable como guía técnica de referencia.</div>
+        </div>
+        <!-- P35 -->
+        <div class="question" data-answer="b" id="q35">
+            <p>35. Un empleado descubre fuego en un almacén del Parador. Tras activar la alarma, comprueba que con los extintores de la zona no puede controlar las llamas. ¿Cuál es el paso inmediato que debe dar según el protocolo?</p>
+            <div class="options">
+                <label><input type="radio" name="p35" value="a"> a) Ir a buscar a la gobernanta para pedirle autorización</label>
+                <label><input type="radio" name="p35" value="b"> b) Llamar inmediatamente a los bomberos</label>
+                <label><input type="radio" name="p35" value="c"> c) Volver a su puesto de trabajo y continuar sus tareas</label>
+                <label><input type="radio" name="p35" value="d"> d) Esperar 15 minutos para ver si el fuego se apaga solo</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Si un conato no puede extinguirse rápidamente con los medios manuales del hotel, se debe alertar de inmediato a los bomberos.</div>
+        </div>
+        <!-- P36 -->
+        <div class="question" data-answer="b" id="q36">
+            <p>36. Durante la evacuación de un Parador, una gobernanta comprueba que han salido todos los clientes de su planta. Antes de abandonar el pasillo de las habitaciones, ¿qué acción crucial debe realizar en las puertas según el manual?</p>
+            <div class="options">
+                <label><input type="radio" name="p36" value="a"> a) Dejarlas completamente abiertas de par en par para ventilar</label>
+                <label><input type="radio" name="p36" value="b"> b) Cerrar todas las puertas, especialmente las puertas cortafuegos</label>
+                <label><input type="radio" name="p36" value="c"> c) Enllavar las puertas con doble vuelta para proteger el equipaje</label>
+                <label><input type="radio" name="p36" value="d"> d) Desmontar las cerraduras electrónicas</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> En la evacuación, el personal debe ir cerrando las puertas (especialmente las cortafuegos) para compartimentar e impedir el avance del fuego.</div>
+        </div>
+        <!-- P37 -->
+        <div class="question" data-answer="b" id="q37">
+            <p>37. En medio de una falsa alarma de evacuación, cunde el pánico entre varios clientes en la recepción. ¿Cuál debe ser la actitud y la norma de conducta primordial del personal del Parador?</p>
+            <div class="options">
+                <label><input type="radio" name="p37" value="a"> a) Salir corriendo en primer lugar para dar ejemplo</label>
+                <label><input type="radio" name="p37" value="b"> b) Guardar la calma y el orden en todo momento y no gritar para no crear pánico</label>
+                <label><input type="radio" name="p37" value="c"> c) Gritar a los clientes para que se den prisa</label>
+                <label><input type="radio" name="p37" value="d"> d) Encerrarse en el mostrador hasta que pase la alarma</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Mantener la calma, actuar con orden y transmitir serenidad sin gritar es la regla básica del personal para evitar estampidas.</div>
+        </div>
+        <!-- P38 -->
+        <div class="question" data-answer="b" id="q38">
+            <p>38. Tras evacuarse totalmente el edificio del Parador por un amago de incendio, los clientes desean reingresar para recoger sus maletas. ¿Cuándo se les puede autorizar el reingreso al establecimiento?</p>
+            <div class="options">
+                <label><input type="radio" name="p38" value="a"> a) Cuando el cliente de mayor edad decida que no hay peligro</label>
+                <label><input type="radio" name="p38" value="b"> b) Cuando lo autoricen los responsables o los bomberos informen de que no existe ningún peligro</label>
+                <label><input type="radio" name="p38" value="c"> c) Transcurridos exactamente 10 minutos desde la evacuación</label>
+                <label><input type="radio" name="p38" value="d"> d) Cuando la recepción vuelva a encender los ordenadores</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La reentrada al hotel queda strictly prohibida hasta que el jefe de emergencia o el cuerpo de bomberos autorice que no existe peligro.</div>
+        </div>
+        <!-- P39 -->
+        <div class="question" data-answer="b" id="q39">
+            <p>39. La dirección de Paradores organiza un simulacro específico para medir únicamente el tiempo que se tarda en contactar con las líneas de auxilio y verificar cómo reacciona el personal ante las llamadas de emergencia. ¿Cómo se clasifica este simulacro?</p>
+            <div class="options">
+                <label><input type="radio" name="p39" value="a"> a) Simulacro de evacuación física masiva</label>
+                <label><input type="radio" name="p39" value="b"> b) Simulacro de comunicación</label>
+                <label><input type="radio" name="p39" value="c"> c) Simulacro de extinción estructural</label>
+                <label><input type="radio" name="p39" value="d"> d) Simulacro de reestructuración financiera</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El simulacro de comunicación evalúa específicamente la efectividad y velocidad de los avisos y alertas ante una emergencia.</div>
+        </div>
+        <!-- P40 -->
+        <div class="question" data-answer="b" id="q40">
+            <p>40. Un recepcionista de Paradores detecta que un sujeto sospechoso sin equipaje ronda insistentemente el "hall" del Parador mirando los bolsos de los clientes sentados. ¿Qué medida preventiva le exige su cometido laboral?</p>
+            <div class="options">
+                <label><input type="radio" name="p40" value="a"> a) Ignorar al sujeto hasta que cometa un delito consumado</label>
+                <label><input type="radio" name="p40" value="b"> b) Controlar a las personas externas que se encuentran en el hotel y ante cualquier sospecha avisar a seguridad y a la policía</label>
+                <label><input type="radio" name="p40" value="c"> c) Ofrecerle una bebida gratuita para que se marche</label>
+                <label><input type="radio" name="p40" value="d"> d) Quitarle sus pertenencias personales para registrarlo</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Es obligación del personal vigilar a personas ajenas sospechosas en zonas comunes e informar al servicio de seguridad o policía.</div>
+        </div>
+        <!-- P41 -->
+        <div class="question" data-answer="b" id="q41">
+            <p>41. Un cliente acude al mostrador de recepción afirmando que ha perdido 3.000 euros en efectivo de su cartera dejada sobre la cama. Al revisar el contrato, el Parador le informa de que solo se hace cargo de objetos depositados formalmente. ¿Dónde debió depositar el dinero para exigibilidad directa al hotel?</p>
+            <div class="options">
+                <label><input type="radio" name="p41" value="a"> a) En el armario de la habitación sin cerradura</label>
+                <label><input type="radio" name="p41" value="b"> b) En la caja fuerte de la recepción del hotel</label>
+                <label><input type="radio" name="p41" value="c"> c) En la maleta cerrada con candado</label>
+                <label><input type="radio" name="p41" value="d"> d) En el cajón del escritorio de la habitación</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El hotel responderá del robo de dinero u objetos de valor solo si fueron entregados en depósito en la caja fuerte de recepción.</div>
+        </div>
+        <!-- P42 -->
+        <div class="question" data-answer="b" id="q42">
+            <p>42. Un ciberdelincuente intenta acceder a la base de datos de reservas de un Parador para extraer números de tarjetas de crédito de clientes. ¿Qué medida de seguridad informática específica menciona el texto para acotar el acceso del personal?</p>
+            <div class="options">
+                <label><input type="radio" name="p42" value="a"> a) Publicar las contraseñas en el tablón de anuncios de recepción</label>
+                <label><input type="radio" name="p42" value="b"> b) Claves personales e intransferibles, permitiendo que cada empleado solo acceda al departamento que le corresponde</label>
+                <label><input type="radio" name="p42" value="c"> c) Usar una única contraseña general para todos los empleados del hotel</label>
+                <label><input type="radio" name="p42" value="d"> d) Desconectar los ordenadores de la red eléctrica por la noche</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El control de ciberseguridad se basa en claves personales e intransferibles con permisos restringidos por departamento.</div>
+        </div>
+        <!-- P43 -->
+        <div class="question" data-answer="b" id="q43">
+            <p>43. Se produce un atracador a mano armada en la recepción de un Parador durante la medianoche. El recepcionista pulsa un mecanismo oculto bajo el mostrador que conecta con la central receptora de alarmas contratada. ¿Cómo se llama este dispositivo?</p>
+            <div class="options">
+                <label><input type="radio" name="p43" value="a"> a) Interruptor diferencial de corte</label>
+                <label><input type="radio" name="p43" value="b"> b) Botón antipánico</label>
+                <label><input type="radio" name="p43" value="c"> c) Pulsador manual de ignición</label>
+                <label><input type="radio" name="p43" value="d"> d) Palanca de evacuación BIE</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El botón antipánico oculto bajo el mostrador permite avisar de forma silenciosa a la central ante un atraco o atraco en recepción.</div>
+        </div>
+        <!-- P44 -->
+        <div class="question" data-answer="b" id="q44">
+            <p>44. Al activarse el botón antipánico, la central de seguridad llama por teléfono al Parador para verificar la veracidad de la alarma. ¿Qué ocurre si la persona que atiende no sabe la contraseña o proporciona una errónea?</p>
+            <div class="options">
+                <label><input type="radio" name="p44" value="a"> a) La central cancela el aviso considerando que es una broma</label>
+                <label><input type="radio" name="p44" value="b"> b) Se activará el protocolo de emergencia avisando a las autoridades competentes</label>
+                <label><input type="radio" name="p44" value="c"> c) La central bloqueará la línea telefónica durante 24 horas</label>
+                <label><input type="radio" name="p44" value="d"> d) Se encenderán las luces de la piscina automáticamente</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Si no se proporciona la contraseña correcta al recibir la llamada de comprobación, la central activa de inmediato el protocolo policial de emergencia.</div>
+        </div>
+        <!-- P45 -->
+        <div class="question" data-answer="b" id="q45">
+            <p>45. Un Parador ubicado en la Comunidad de Madrid cuenta con una piscina para clientes cuya lámina de agua tiene una superficie de 180 metros cuadrados. Según el Decreto 80/98 citado en el texto, ¿es obligatorio contratar un socorrista?</p>
+            <div class="options">
+                <label><input type="radio" name="p45" value="a"> a) Sí, en todas las piscinas de hoteles de España independientemente del tamaño</label>
+                <label><input type="radio" name="p45" value="b"> b) No será necesario que haya un socorrista en las piscinas cuya superficie de agua no sea superior a 240 metros cuadrados</label>
+                <label><input type="radio" name="p45" value="c"> c) Sí, siempre que la piscina supere los 50 metros cuadrados</label>
+                <label><input type="radio" name="p45" value="d"> d) Únicamente es obligatorio en época de lluvia</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El Decreto 80/98 de Madrid exime de la obligación de socorrista en piscinas con lámina de agua no superior a 240 m².</div>
+        </div>
+        <!-- P46 -->
+        <div class="question" data-answer="a" id="q46">
+            <p>46. Según el Cuadro Normativo sobre seguridad turística nacional expuesto en el texto, ¿qué disposición legal regula específicamente las "Condiciones de protección contra incendios en los edificios"?</p>
+            <div class="options">
+                <label><input type="radio" name="p46" value="a"> a) Real Decreto 2059/1981 de 10 de abril</label>
+                <label><input type="radio" name="p46" value="b"> b) Orden del Ministerio de Comercio y Turismo de 31 de marzo de 1980</label>
+                <label><input type="radio" name="p46" value="c"> c) Convenio de cooperación de julio de 1980</label>
+                <label><input type="radio" name="p46" value="d"> d) Recomendación Europea de 1986</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El Real Decreto 2059/1981, de 10 de abril, establece las Condiciones de protección contra incendios en los edificios.</div>
+        </div>
+        <!-- P47 -->
+        <div class="question" data-answer="b" id="q47">
+            <p>47. Un inspector europeo de turismo revisa un hostal rural de 12 plazas de pago. Al aplicar las Recomendaciones de la Unión Europea de 1986 sobre incendios en alojamientos, ¿está este establecimiento sujeto obligatoriamente a dicho marco de recomendaciones?</p>
+            <div class="options">
+                <label><input type="radio" name="p47" value="a"> a) Sí, se aplica a cualquier local comercial sin importar el aforo</label>
+                <label><input type="radio" name="p47" value="b"> b) No, están sujetos los establecimientos que ofrezcan alojamiento al menos a veinte huéspedes de pago no permanentes</label>
+                <label><input type="radio" name="p47" value="c"> c) Sí, porque todas las recomendaciones europeas son leyes de obligado cumplimiento inmediato</label>
+                <label><input type="radio" name="p47" value="d"> d) Únicamente si el edificio tiene más de 10 plantas</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Las Recomendaciones Europeas de 1986 aplican a establecimientos comerciales que hospeden a 20 o más clientes de pago no permanentes.</div>
+        </div>
+        <!-- P48 -->
+        <div class="question" data-answer="b" id="q48">
+            <p>48. La gobernanta de un Parador inspecciona las habitaciones antes del check-in. ¿Por qué el departamento de limpieza tiene un papel clave en la seguridad preventiva del hotel según el texto?</p>
+            <div class="options">
+                <label><input type="radio" name="p48" value="a"> a) Porque revisa que las televisiones tengan canales internacionales</label>
+                <label><input type="radio" name="p48" value="b"> b) Porque detecta e informa de desperfectos con riesgo como enchufes rotos o cables pelados, y previene caídas e infecciones</label>
+                <label><input type="radio" name="p48" value="c"> c) Porque se encarga de recargar los extintores de las habitaciones</label>
+                <label><input type="radio" name="p48" value="d"> d) Porque programa el código numérico de la caja fuerte</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El personal de pisos actúa como barrera de seguridad preventiva al notificar averías eléctricas o riesgos de caída e higiene.</div>
+        </div>
+        <!-- P49 -->
+        <div class="question" data-answer="b" id="q49">
+            <p>49. En el diseño del plan de evacuación para un hospital o clínica (entidad no hoteler</p>
+            <div class="options">
+                <label><input type="radio" name="p49" value="a"> a), ¿cuál es la diferencia principal con respecto a un hotel estándar en caso de emergencia? 
+a) En los hospitales no existen vías de evacuación ni extintores</label>
+                <label><input type="radio" name="p49" value="b"> b) La mayoría de los pacientes no pueden desalojar el hospital por su propio pie y el centro está dividido por zonas según el tipo de paciente</label>
+                <label><input type="radio" name="p49" value="c"> c) En los hospitales se permite usar los ascensores para evacuación rápida</label>
+                <label><input type="radio" name="p49" value="d"> d) Los hospitales no están regulados por normas de prevención de incendios</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> En un hospital, la mayoría de ocupantes sufren problemas de movilidad para evacuar solos, requiriendo compartimentación y evacuación horizontal.</div>
+        </div>
+        <!-- P50 -->
+        <div class="question" data-answer="b" id="q50">
+            <p>50. Al diseñar el plan de evacuación de una residencia de la tercera edad, ¿qué criterio de seguridad especifico sobre la distribución de residentes se debe aplicar obligatoriamente?</p>
+            <div class="options">
+                <label><input type="radio" name="p50" value="a"> a) Alojarse a los ancianos con mayor problema de movilidad en las plantas más altas</label>
+                <label><input type="radio" name="p50" value="b"> b) Colocar a los residentes con mayor problema de movilidad en la planta baja</label>
+                <label><input type="radio" name="p50" value="c"> c) Obligar a todos los residentes a usar las escaleras de incendios corriendo</label>
+                <label><input type="radio" name="p50" value="d"> d) Prohibir el uso de pasamanos en los pasillos de evacuación</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> En planes de autoprotección para la tercera edad, la regla prioritaria es ubicar a los residentes con movilidad reducida en la planta baja.</div>
+        </div>
+
+        <div class="btn-container">
+            <button type="button" onclick="corregirExamen()">Corregir Examen</button>
+            <button type="button" class="btn-reset" onclick="reiniciarExamen()">Reiniciar Test</button>
+        </div>
+    </form>
+
+    <div id="resultado">
+        <h3>Resultado del Simulacro</h3>
+        <p id="textoNota" style="font-size: 20px; font-weight: bold;"></p>
+        <p id="tiempoInvertido" style="font-size: 16px; margin: 5px 0; color: #00796b;"></p>
+        <div class="stats-grid">
+            <div class="stat-item stat-aciertos">Aciertos<span id="numAciertos">0</span></div>
+            <div class="stat-item stat-fallos">Fallos<span id="numFallos">0</span></div>
+            <div class="stat-item stat-blanco">Sin responder<span id="numBlanco">0</span></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let segundosTotales = 0;
+    let intervaloCronometro = setInterval(actualizarCronometro, 1000);
+    let examenTerminado = false;
+
+    function actualizarCronometro() {
+        if (!examenTerminado) {
+            segundosTotales++;
+            let minutos = Math.floor(segundosTotales / 60);
+            let segundos = segundosTotales % 60;
+            let minFormat = minutos < 10 ? '0' + minutos : minutos;
+            let segFormat = segundos < 10 ? '0' + segundos : segundos;
+            document.getElementById('cronometro').innerText = `⏱️ ${minFormat}:${segFormat}`;
+        }
+    }
+
+    function corregirExamen() {
+        if (examenTerminado) return;
+        examenTerminado = true;
+
+        const questions = document.querySelectorAll('.question');
+        let aciertos = 0;
+        let fallos = 0;
+        let sinResponder = 0;
+        let total = questions.length;
+
+        questions.forEach((q, index) => {
+            const correctAnswer = q.getAttribute('data-answer');
+            const selectedOption = q.querySelector(`input[name="p${index + 1}"]:checked`);
+            const justificacionDiv = q.querySelector('.justificacion');
+            
+            justificacionDiv.style.display = 'block';
+
+            if (selectedOption) {
+                if (selectedOption.value === correctAnswer) {
+                    aciertos++;
+                    q.classList.remove('incorrect');
+                    q.classList.add('correct');
+                } else {
+                    fallos++;
+                    q.classList.remove('correct');
+                    q.classList.add('incorrect');
+                }
+            } else {
+                sinResponder++;
+                q.classList.remove('correct');
+                q.classList.add('incorrect');
+            }
+        });
+
+        const notaFinal = ((aciertos / total) * 10).toFixed(2);
+        
+        let minutos = Math.floor(segundosTotales / 60);
+        let segundos = segundosTotales % 60;
+        let tiempoTexto = minutos > 0 ? `${minutos} minutos y ${segundos} segundos` : `${segundos} segundos`;
+
+        document.getElementById('textoNota').innerText = `Nota Final: ${notaFinal} / 10`;
+        document.getElementById('tiempoInvertido').innerText = `Tiempo empleado: ${tiempoTexto}`;
+        document.getElementById('numAciertos').innerText = aciertos;
+        document.getElementById('numFallos').innerText = fallos;
+        document.getElementById('numBlanco').innerText = sinResponder;
+        
+        const resultadoDiv = document.getElementById('resultado');
+        resultadoDiv.style.display = 'block';
+        resultadoDiv.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function reiniciarExamen() {
+        document.getElementById('quizForm').reset();
+        
+        const questions = document.querySelectorAll('.question');
+        questions.forEach(q => {
+            q.classList.remove('correct', 'incorrect');
+            const justificacionDiv = q.querySelector('.justificacion');
+            justificacionDiv.style.display = 'none';
+        });
+
+        document.getElementById('resultado').style.display = 'none';
+
+        segundosTotales = 0;
+        examenTerminado = false;
+        document.getElementById('cronometro').innerText = `⏱️ 00:00`;
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
